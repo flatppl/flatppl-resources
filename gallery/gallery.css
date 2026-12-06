@@ -44,6 +44,7 @@ main {
 .gallery-intro p {
   color: var(--fp-text-muted);
   margin: 0.65rem 0 1.15rem;
+  font-size: var(--fp-size-prose);
 }
 
 .topic-nav ul {
