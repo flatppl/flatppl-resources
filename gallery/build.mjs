@@ -42,6 +42,20 @@ const escape = value => value.replace(/[&<>"]/g, char => ({
 const header = (await readFile(resolve(theme, "header.html"), "utf8"))
   .replace('data-fp-nav="learn"', 'data-fp-nav="learn" aria-current="page"');
 const footer = await readFile(resolve(theme, "footer.html"), "utf8");
+const origin = "https://learn.flatppl.org";
+const description = "One-page references for the FlatPPL language, modelling, and tools.";
+const fill = (template, values) =>
+  Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{{${name}}}`, value), template);
+const headMeta = fill(await readFile(resolve(theme, "head-meta.html"), "utf8"), {
+  title: "Cheatsheets",
+  description: escape(description),
+  url: `${origin}/`,
+  image: `${origin}/theme/assets/og-image.png`,
+}).trim().replaceAll("\n", "\n  ");
+// GitHub Pages serves this for every missing URL, so its theme links are root-relative.
+const notFound = fill(await readFile(resolve(theme, "404.html"), "utf8"), { active: "learn", theme: "/theme" })
+  .replace("<!-- flatppl-theme:header -->", header.trim())
+  .replace("<!-- flatppl-theme:footer -->", footer.trim());
 
 function renderCard(id) {
   const { title, description } = metadata.get(id);
@@ -74,8 +88,8 @@ const page = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="One-page references for the FlatPPL language, modelling, and tools.">
   <title>Cheatsheets · FlatPPL</title>
+  ${headMeta}
   <link rel="icon" href="theme/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="theme/tokens.css">
   <link rel="stylesheet" href="theme/components.css">
@@ -88,7 +102,7 @@ ${header}
 <main id="main-content" tabindex="-1">
   <div class="gallery-intro">
     <h1>Cheatsheets</h1>
-    <p>One-page references for the FlatPPL language, modelling, and tools.</p>
+    <p>${description}</p>
     <nav class="topic-nav" aria-label="Cheatsheet topics">
       <ul>${topics.map(({ id, title }) => `<li><a class="fp-btn" href="#${id}">${title}</a></li>`).join("")}</ul>
     </nav>
@@ -103,7 +117,10 @@ ${footer}
 await mkdir(resolve(output, "theme/assets"), { recursive: true });
 await mkdir(resolve(output, "pdf"), { recursive: true });
 await mkdir(resolve(output, "previews"), { recursive: true });
-for (const file of ["tokens.css", "components.css", "shell.css", "shell.js", "assets/logo.svg", "assets/favicon.svg", "LICENSE.md", "LICENSES"]) {
+for (const file of [
+  "tokens.css", "components.css", "shell.css", "shell.js", "assets/logo.svg", "assets/favicon.svg",
+  "assets/favicon.ico", "assets/apple-touch-icon.png", "assets/og-image.png", "LICENSE.md", "LICENSES",
+]) {
   await cp(resolve(theme, file), resolve(output, "theme", file), { recursive: true });
 }
 await writeFile(resolve(output, "gallery.css"), stylesheet);
@@ -118,4 +135,11 @@ for (const id of sheets) {
   if (render.status !== 0) throw new Error(`Could not render a preview for ${id}.`);
 }
 await writeFile(resolve(output, "index.html"), page);
+await writeFile(resolve(output, "404.html"), notFound);
+await writeFile(resolve(output, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+await writeFile(resolve(output, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${origin}/</loc></url>
+</urlset>
+`);
 console.log(`Built ${sheets.length} sheets in ${output}.`);
