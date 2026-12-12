@@ -160,8 +160,11 @@ const page = `<!doctype html>
   <script src="theme/shell.js"></script>
   <script defer src="search.js"></script>
 </head>
-<body>
+<body class="fp-reading">
 ${header}
+<nav id="topics" class="fp-contents topic-nav" data-fp-sections aria-label="Cheatsheet topics">
+  <ul class="fp-contents-list">${topics.map(({ id, title }) => `<li><a href="#${id}">${title}</a></li>`).join("")}</ul>
+</nav>
 <main id="main-content" tabindex="-1">
   <div class="gallery-intro">
     <h1>Cheatsheets</h1>
@@ -171,9 +174,6 @@ ${header}
       <button class="fp-btn" type="button" hidden>Clear</button>
       <output aria-live="polite"></output>
     </div>
-    <nav class="topic-nav" aria-label="Cheatsheet topics">
-      <ul>${topics.map(({ id, title }) => `<li><a class="fp-btn" href="#${id}">${title}</a></li>`).join("")}</ul>
-    </nav>
   </div>
   ${sections}
   <p class="source-license"><a href="sources/EXAMPLE-LICENSE.txt">Example source license and credits</a></p>

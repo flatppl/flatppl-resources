@@ -41,11 +41,11 @@ jobs:
         env:
           FLATPPL_THEME_DIR: ${{ runner.temp }}/flatppl-theme
         run: |
-          archive="$RUNNER_TEMP/flatppl-theme-v0.1.16.tar.gz"
+          archive="$RUNNER_TEMP/flatppl-theme-v0.1.17.tar.gz"
           curl --fail --silent --show-error --location --retry 3 \
-            'https://github.com/flatppl/flatppl-theme/releases/download/v0.1.16/flatppl-theme-v0.1.16.tar.gz' \
+            'https://github.com/flatppl/flatppl-theme/releases/download/v0.1.17/flatppl-theme-v0.1.17.tar.gz' \
             --output "$archive"
-          echo "ee9434a65439d9df507fb7e36ca5478dc00e090cdae005202c6e82925dcb92a9  $archive" | sha256sum --check
+          echo "da860731bd5ce37bef36e6a917b8f8fbdcd47bd680ce426f70cc0a3cceaad893  $archive" | sha256sum --check
           mkdir -p "$FLATPPL_THEME_DIR"
           tar -xzf "$archive" -C "$FLATPPL_THEME_DIR"
           bun gallery/build.mjs
