@@ -6,8 +6,15 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   line-height: var(--fp-leading-ui);
+}
+
+.fp-shell-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
 }
 
 main {
