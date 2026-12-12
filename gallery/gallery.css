@@ -36,6 +36,7 @@ main {
 }
 
 .gallery-intro,
+.source-license,
 .topic-heading,
 .sheet-grid {
   max-width: var(--fp-col-width);
@@ -73,6 +74,41 @@ main {
   text-decoration: none;
 }
 
+.sheet-search:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.sheet-search input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  font: inherit;
+  color: var(--fp-text);
+  background: var(--fp-surface);
+  padding-inline: 0.75rem;
+  border: 1px solid var(--fp-border);
+  border-radius: var(--fp-radius-md);
+}
+
+.sheet-search input::placeholder,
+.sheet-search output {
+  color: var(--fp-text-muted);
+}
+
+/* Keep the labelled Clear action on both desktop and touch screens. */
+.sheet-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.sheet-search button[hidden],
+.sheet-search output:empty {
+  display: none;
+}
+
 .topic {
   margin-top: clamp(1.65rem, 4vw, 2.5rem);
 }
@@ -101,6 +137,15 @@ main {
 .sheet-grid > li {
   flex: 0 0 calc((100% - (var(--columns) - 1) * var(--card-gap)) / var(--columns));
   min-width: 0;
+  container-type: inline-size;
+  border: 1px solid var(--fp-border);
+  border-radius: var(--fp-radius-xl);
+  background: var(--fp-surface);
+}
+
+.sheet-grid > li:not([hidden]) {
+  display: flex;
+  flex-direction: column;
 }
 
 @media (min-width: 32rem) {
@@ -118,18 +163,18 @@ main {
 .sheet-card {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  border: 1px solid var(--fp-border);
-  border-radius: var(--fp-radius-xl);
+  flex: 1;
+  border-radius: var(--fp-radius-xl) var(--fp-radius-xl) 0 0;
   color: var(--fp-text);
-  background: var(--fp-surface);
   text-decoration: none;
 }
 
-.sheet-card:hover {
+.sheet-grid > li:is(:hover, :focus-within) {
   border-color: var(--fp-accent);
 }
 
+.sheet-search input:focus-visible,
+.sheet-actions :focus-visible,
 .sheet-card:focus-visible,
 .topic-nav a:focus-visible {
   outline: 2px solid var(--fp-accent);
@@ -184,4 +229,44 @@ main {
   margin: 0.25rem 0 0;
   color: var(--fp-text-muted);
   font-size: 0.9rem;
+}
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.55rem;
+  border-top: 1px solid var(--fp-border);
+  padding: 0.15rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.sheet-actions a,
+.sheet-actions summary,
+.source-license a {
+  display: block;
+  color: var(--fp-accent);
+  text-underline-offset: 0.18em;
+  padding-block: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.sheet-actions summary {
+  display: list-item;
+  cursor: pointer;
+}
+
+.sheet-actions details[open] {
+  flex-basis: 100%;
+}
+
+.open-model {
+  margin-right: auto;
+}
+
+@container (width < 16rem) {
+  .sheet-actions .open-model {
+    flex-basis: 100%;
+    padding-bottom: 0;
+  }
 }
