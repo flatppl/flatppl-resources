@@ -1,7 +1,7 @@
 # Example sources
 
 These models adapt examples from flatppl-examples under the accompanying MIT license.
-Copyright (c) 2026 Oliver Schulz and Benjamin Cox.
+Copyright (c) 2026 Oliver Schulz and Jessica Cox.
 
 The neutrino, measurement, ON/OFF, gamma-ray and decay examples also adapt FlatPPL community libraries.
 Copyright (c) 2026 Jessica Cox and FlatPPL contributors, under the same MIT terms.
