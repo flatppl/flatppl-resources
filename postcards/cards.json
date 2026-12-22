@@ -1,0 +1,46 @@
+{
+  "principe-1919": {
+    "title": "Príncipe",
+    "date": "29 May 1919",
+    "message": "Came for the sun.\nStayed for the stars.",
+    "model": "principe",
+    "paper": "F. W. Dyson et al.   /   Phil. Trans. R. Soc. A 220, 291-333 (1920)",
+    "doi": "10.1098/rsta.1920.0009",
+    "sheet": "arecibo-principe",
+    "accent": "12615c",
+    "red": "a34325"
+  },
+  "mount-wilson-1929": {
+    "title": "Mount Wilson",
+    "date": "California   /   1929",
+    "message": "Wish you were closer.",
+    "model": "hubble",
+    "paper": "E. Hubble   /   PNAS 15, 168-173 (1929)",
+    "doi": "10.1073/pnas.15.3.168",
+    "sheet": "mount-wilson-1929",
+    "accent": "196564",
+    "red": "ae3924"
+  },
+  "arecibo-1989": {
+    "title": "Arecibo",
+    "date": "Puerto Rico   •   1989",
+    "message": "Every time we meet,\nit’s a little sooner.",
+    "model": "arecibo",
+    "paper": "J. H. Taylor & J. M. Weisberg   /   ApJ 345, 434-450 (1989)",
+    "doi": "10.1086/167917",
+    "sheet": "arecibo-principe",
+    "accent": "19656b",
+    "red": "ab334e"
+  },
+  "cobe-1996": {
+    "title": "Earth Orbit",
+    "date": "COBE / FIRAS   •   1996",
+    "message": "Warmest regards. 2.7 K.",
+    "model": "cobe",
+    "paper": "D. J. Fixsen et al.   /   ApJ 473, 576-587 (1996)",
+    "doi": "10.1086/178173",
+    "sheet": "cobe-1996",
+    "accent": "474091",
+    "red": "b33950"
+  }
+}
